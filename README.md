@@ -38,7 +38,7 @@ Your configuration is saved automatically in `config.json` after the first setup
 | Field | Description |
 |--------|--------------|
 | **Groq API Key** | Your Groq API key for LLM processing |
-| **Google Vision Key** | Optional OCR service key (if used) |
+| **Google Vision Key** | Your OCR key for text extraction from images |
 | **Source** | Name of the platform or content source (e.g., LinkedIn, Pracuj.pl) |
 | **Fields for LLM** | Comma-separated list of target fields to extract |
 | **Additional Fields** | Custom fields added empty to the final Excel |
@@ -50,15 +50,26 @@ Your configuration is saved automatically in `config.json` after the first setup
 
 ---
 
+
 ## 🖱️ How It Works
 
+Before using ParseShot for the first time, you need to **obtain and configure your API keys**:
+
+1. **Google Vision API Key** — for Optical Character Recognition (OCR).  
+   Get one at: [https://console.cloud.google.com/apis/credentials](https://console.cloud.google.com/apis/credentials)
+
+2. **Groq API Key** — for the LLM-based text extraction.  
+   Sign up and get your key at: [https://console.groq.com/](https://console.groq.com/)
+
+Then:
+
 1. Launch the app  
-2. Open **Settings** (menu or panel)  
-3. Fill in your Groq API key and field names  
-4. Click **Take Screenshot** and select any region  
+2. Open **Settings** from the menu  
+3. Paste your API keys and define the fields for extraction  
+4. Click **Take Screenshot** and select a region on your screen  
 5. The image preview will appear  
-6. ParseShot sends the text to LLM → structured data is returned  
-7. Result is displayed and saved (Excel auto-update)
+6. ParseShot performs OCR → sends text to Groq LLM → gets structured data  
+7. Results are shown in the app and saved automatically to Excel  
 
 ---
 
